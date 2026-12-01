@@ -26,12 +26,14 @@ Firmware for the Dijatile tiles: two ESP32-S3 display tiles (Waveshare 1.46B rou
 
 ## Building and flashing
 
-- Use the global `pio` (`/Library/Frameworks/Python.framework/Versions/3.12/bin/pio`,
-  Core 6.2.0); it's the one that builds this project. As of 2026-10-30,
-  `~/.platformio/penv/bin/pio` reports `6.2.0.post1`, which the pioarduino platform
-  (needs `>=6.2.0`) rejects: running it *removes* the installed platform, and the next
-  build has to download it again. Check `pio --version` if builds start failing with
-  `IncompatiblePlatform`.
+- Use the official **PlatformIO IDE** VS Code extension, not pioarduino IDE. Both
+  share `~/.platformio`, and pioarduino IDE swaps the Core in `~/.platformio/penv` for
+  its fork, `6.2.0.post1`. Semver reads that as a pre-release below 6.2.0, so it rejects
+  the pinned pioarduino platform (needs `>=6.2.0`) with `IncompatiblePlatform` and
+  *removes* the installed platform. pioarduino IDE was uninstalled on 2026-11-25 and
+  penv reset to official Core 6.2.0, the same as the global
+  `/Library/Frameworks/Python.framework/Versions/3.12/bin/pio`. If `pio --version` shows
+  `.post1` again: `~/.platformio/penv/bin/python -m pip install --force-reinstall "platformio==6.2.0"`.
 - Uploads find each board by its **USB serial number** (the chip's MAC), not by port
   name, via `scripts/select_port.py` and `custom_usb_serial` in the git-ignored
   `platformio_local.ini` (template: `platformio_local.ini.example`). Port names

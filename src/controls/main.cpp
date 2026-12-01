@@ -16,6 +16,7 @@
 #include <U8g2lib.h>
 
 #include "Inputs.h"
+#include "Leds.h"
 #include "pins.h"
 
 using namespace controls_link;
@@ -281,6 +282,7 @@ void setup() {
   oled.sendBuffer();
 
   inputs.begin();
+  leds::begin();
   net::setIdentity(net::TileKind::Controls, net::BOARD_CONTROLS_C3);
   if (!net::begin()) Serial.println("ESP-NOW init failed");
 #if defined(EDGE_TEST)
@@ -290,8 +292,7 @@ void setup() {
   Serial.printf("I am %s\n", net::myName());
 }
 
-#if defined(EDGE_TEST)
-// Serial console: one command per line ("edge status", ...).
+// Serial console: one command per line ("leds off", "edge status", ...).
 static void pollConsole() {
   static char line[64];
   static size_t len = 0;
@@ -300,7 +301,11 @@ static void pollConsole() {
     if (c == '\n' || c == '\r') {
       if (len) {
         line[len] = 0;
-        if (!edge::handleCommand(line, Serial)) Serial.printf("unknown command: %s\n", line);
+        bool known = leds::command(line);
+#if defined(EDGE_TEST)
+        known = known || edge::handleCommand(line, Serial);
+#endif
+        if (!known) Serial.printf("unknown command: %s\n", line);
       }
       len = 0;
     } else if (len < sizeof(line) - 1) {
@@ -308,12 +313,9 @@ static void pollConsole() {
     }
   }
 }
-#endif
 
 void loop() {
-#if defined(EDGE_TEST)
   pollConsole();
-#endif
   static uint32_t lastLoopStart = 0;
   uint32_t loopStart = millis();
   if (lastLoopStart && loopStart - lastLoopStart > loopMaxMs) loopMaxMs = loopStart - lastLoopStart;
@@ -348,6 +350,7 @@ void loop() {
   // and a stale "now" from before would make `now - stamp` wrap around to a huge
   // number and fire every timeout at once.
   uint32_t now = millis();
+  leds::poll(now);
   if (state == State::Incoming && now - stateSinceMs > INCOMING_TIMEOUT_MS) answer(false);
   if (state == State::Paired) {
     if (now - lastLinkMs > LINK_TIMEOUT_MS) {

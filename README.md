@@ -196,17 +196,19 @@ Wiring (pins live in `src/controls/pins.h`):
 
 | | |
 |---|---|
-| OLED I2C | SDA 6, SCL 7, address 0x3C |
+| OLED I2C | SDA 8, SCL 9, address 0x3C |
 | Buttons A / B | GPIO 20 / 21 |
-| Encoder 1 | SW 10, CLK 9, DT 8 |
+| Encoder 1 | SW 10, CLK 7, DT 6 |
 | Encoder 2 | SW 4, CLK 3, DT 5 |
+| RGB LEDs | ring of 12 × WS2812B-2020 round one encoder, data on GPIO 0 (for now a test: a green comet goes round, one LED per 0.25 s, its tail at 75 / 50 / 25%) |
 
 The board is an ESP32-C3 SuperMini, whose silkscreen shows the GPIO numbers
 directly. The encoder push switches go to ground; buttons A and B are wired
 active-high (the firmware detects each switch's polarity at boot, so keep your
-hands off them while it starts). GPIO 8 and 9 are the C3's strapping pins: fine as
-inputs, but a CLK contact held closed on GPIO 9 during reset boots the chip into
-download mode. If an encoder counts backwards, flip
+hands off them while it starts). GPIO 8 and 9 are the C3's strapping pins and must be high at reset, or
+the chip boots into download mode. Encoder contacts rest wherever the knob stopped,
+so encoder 1 (first wired to 8 and 9) stopped the board booting; the OLED's I2C
+lines sit there instead, held high by its pull-ups. If an encoder counts backwards, flip
 `ENC1_REVERSED` / `ENC2_REVERSED`.
 
 Pairing: open Synth with the controls tile in range and you're asked to pair; the
