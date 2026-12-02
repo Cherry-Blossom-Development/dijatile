@@ -11,7 +11,7 @@ Firmware for the Dijatile tiles: two ESP32-S3 display tiles (Waveshare 1.46B rou
   not add compatibility shims, legacy fields or migration code. Bumping a
   protocol version is fine but not required.
 - **Specs are the source of truth, complete enough to rebuild from.** They live in
-  `src/specs/` (Tilepet: `vitualpet.md`). Every new feature, behaviour change or design
+  `src/specs/` (Tilepet: `vitualpet.md`, Controls tile: `controls-tile.md`). Every new feature, behaviour change or design
   decision goes into its spec in the same change as the code, including choices made
   during implementation, deviations from the original spec, and debug commands. A
   feature with no spec yet gets one. A feature with no spec update is unfinished.

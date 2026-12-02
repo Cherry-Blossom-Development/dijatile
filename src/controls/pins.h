@@ -31,7 +31,7 @@ constexpr int ENC2_SW = 4;
 constexpr int ENC2_CLK = 3;
 constexpr int ENC2_DT = 5;
 
-// Ring of 12 WS2812B-2020 RGB LEDs round one encoder, data in (src/controls/Leds.cpp).
+// Ring of 12 WS2812B-2020 RGB LEDs round encoder 1, data in (src/controls/Leds.cpp).
 constexpr int LEDS = 0;
 
 }  // namespace pins

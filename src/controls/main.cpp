@@ -327,6 +327,7 @@ void loop() {
   InputEvent e;
   while (inputs.next(e)) {
     dirty = true;
+    if (e.source == ENC1_TURN) leds::turn(e.value);  // the ring shows encoder 1's position
 #if defined(EDGE_TEST)
     // Bench test: B holds the east LED on, for checking it by eye or camera.
     if (state == State::Idle && e.source == BTN_B && e.value == 1) {
